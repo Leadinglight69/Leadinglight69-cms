@@ -1,0 +1,81 @@
+<!--start view//-->
+    {content}
+    <!--start ace_website//-->
+        <h1 class="h1">Webseite - {file}</h1>
+        <form action="javascript:loadAjax('source.php?id={id}','{mode}','#main','#sourceFormWebseite',false)" method="post" class="editForm" name="IDE" enctype="multipart/form-data" id="sourceFormWebseite" >
+            <div class="block">
+                <div class=" filterField">
+                    <a href="javascript:loadAjax('website.php','','#main');eraseSidebar();" class="button back">@@Zurück</a>
+                </div><div class=" filterField {gitMode}">
+                    <button type="submit" class="button save" >@@Speichern</button>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('css_list.php?pid={id}','css_list','#sidebar');" class="filterLink">CSS</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('js_list.php?pid={id}','js_list','#sidebar');" class="filterLink">JS</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('img.php','img','#sidebar');" class="filterLink">Bilder</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('file.php','file','#sidebar');" class="filterLink">Dateien</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('widgetSelect.php?wid={id}&type=website','widget','#sidebar');" class="filterLink">Widgets</a>
+                </div>
+            </div>
+            {ace_snippet}
+            <input name="action" type="hidden" value="saveSource" />
+            <input name="id" type="hidden" value="{id}" />
+        </form>
+    <!--end ace_website//-->
+    <!--start ace_template//-->
+        <h1 class="h1">Vorlage - {file}</h1>
+        <form action="javascript:loadAjax('source.php?id={id}','{mode}','#main','#sourceFormTemplate',false)" method="post" class="editForm" name="IDE" enctype="multipart/form-data" id="sourceFormTemplate" >
+            <div class="block">
+                <div class=" filterField">
+                    <a href="javascript:loadAjax('template.php','','#main');eraseSidebar();" class="button back">@@Zurück</a>
+                </div><div class=" filterField {gitMode}">
+                    <button type="submit" class="button save" >@@Speichern</button>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('css.php?file=global.css','css','#sidebar');" class="filterLink">CSS</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('js.php?file=global.js','js','#sidebar');" class="filterLink">JS</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('img.php','img','#sidebar');" class="filterLink">Bilder</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('file.php','file','#sidebar');" class="filterLink">Dateien</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('widgetSelect.php?wid={id}&type=template','widget','#sidebar');" class="filterLink">Widgets</a>
+                </div>
+            </div>
+            {ace_snippet}
+            <input name="action" type="hidden" value="saveSource" />
+            <input name="id" type="hidden" value="{id}" />
+        </form>
+        <div class="codeInfo" style="display:none"><h3>Basisvorlage mit Variablen:</h3>&lt;!--start index//--&gt;{content}&lt;!--start base//--&gt; <br/>&nbsp;&nbsp;&nbsp;&nbsp;{title} {keywords} {description} {domain}{meta_image}[600] {indexed} {seconds} {mb} {base} {url} {cssVersion} {jsVersion} {website}<br/>&lt;!--end base//--&gt;&lt;!--end index//--&gt;</div>
+    <!--end ace_template//-->
+    <!--start ace_widget//-->
+        <h1 class="h1">Widget - {widgetName} - {file}</h1>
+        <form action="javascript:loadAjax('source.php?id={id}','{mode}','#main','#sourceFormWidget',false)" method="post" class="editForm" name="IDE" enctype="multipart/form-data" id="sourceFormWidget" >
+            <div class="block">
+                <div class=" filterField">
+                    <a href="javascript:loadAjax('widget.php','','#main');eraseSidebar();" class="button back">@@Zurück</a>
+                </div><div class=" filterField {gitMode}">
+                    <button type="submit" class="button save" >@@Speichern</button>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('widgetMaker.php?knot={id}','','#sidebar');" class="filterLink">Variablen</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('css.php?file=widgets.css','css','#sidebar');" class="filterLink">CSS</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('js.php?file=global.js','js','#sidebar');" class="filterLink">JS</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('img.php','img','#sidebar');" class="filterLink">Bilder</a>
+                </div><div class=" filterField">
+                    <a href="javascript:loadAjax('file.php','file','#sidebar');" class="filterLink">Dateien</a>
+                </div>
+            </div>
+            {ace_snippet}
+            <input name="action" type="hidden" value="saveSource" />
+            <input name="id" type="hidden" value="{id}" />
+        </form>
+        <div class="codeInfo"><h3>Basisvorlage für Widgets:</h3>&lt;!--start index//-->&lt;!--start widget//--><br/>&nbsp;&nbsp;&nbsp;&nbsp;Your Widget<br/>&lt;!--end widget//-->&lt;!--end index//--></div>
+<!--end ace_widget//-->
+
+<!--end view//-->

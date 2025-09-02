@@ -1,0 +1,43 @@
+/****** Site - Home ******/
+    /* Sujet */
+    @media screen and (min-width: 768px) {
+        .start-img {
+            background-image: url("{img-a-68}[1920]");
+            background-image: -webkit-image-set(
+                    url("{img-b-68}[1920.webp]") 1x,
+                    url("{img-c-68}[3840.webp]") 2x);
+            background-image: image-set(
+                    url("{img-d-68}[1920.webp]") 1x,
+                    url("{img-e-68}[3840.webp]") 2x);
+        }
+    }
+    @media screen and (max-width: 768px) {
+        .start-img {
+            background-image: url("{img-a-67}[768]");
+            background-image: -webkit-image-set(
+                    url("{img-b-67}[768.webp]") 1x);
+            background-image: image-set(
+                    url("{img-d-67}[768.webp]") 1x);
+        }
+    }
+    /* Vorteile - Kundenfeedback */
+    @media screen and (min-width: 768px) {
+        .info-img,.kundenfeedback-img {
+            background-image: url("{img-a-48}[1920]");
+            background-image: -webkit-image-set(
+                    url("{img-b-48}[1650.webp]") 1x,
+                    url("{img-c-48}[3300.webp]") 2x);
+            background-image: image-set(
+                    url("{img-d-48}[1650.webp]") 1x,
+                    url("{img-e-48}[3300.webp]") 2x);
+        }
+    }
+    @media screen and (max-width: 768px) {
+        .info-img,.kundenfeedback-img {
+            background-image: url("{img-a-49}[768]");
+            background-image: -webkit-image-set(
+                    url("{img-b-49}[768.webp]") 1x);
+            background-image: image-set(
+                    url("{img-d-49}[768.webp]") 1x);
+        }
+    }

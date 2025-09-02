@@ -1,0 +1,43 @@
+<!--start snippet//-->
+    <!--start ace_editor//-->
+        <pre id="{snippetName}Editor">{content}</pre>
+        <textarea style="width: 100%" name="ace" id="{snippetName}" hidden >{content}</textarea>
+        <script nonce="bootstrap-script">
+
+            var editor{snippetName};
+            $(function() {
+                //ace.config.set("useStrictCSP", true);
+                ace.require("ace/ext/language_tools");
+
+                editor{snippetName} = ace.edit("{snippetName}Editor", {
+                    maxLines: 60,
+                    wrap: true
+                });
+
+                //editor{snippetName}.getSession().setMode("ace/mode/{mode}");
+                editor{snippetName}.getSession().setMode("ace/mode/{mode}");
+                editor{snippetName}.setTheme("ace/theme/tomorrow_night_eighties");
+                editor{snippetName}.setShowPrintMargin(false);
+                editor{snippetName}.setOptions({
+                    enableBasicAutocompletion: true,
+                    enableSnippets: false,
+                    enableLiveAutocompletion: true
+                });
+                editor{snippetName}.on("change", function(e){
+                    refreshACE{snippetName}();
+                });
+
+            });
+
+            function refreshACE{snippetName}(){
+                var element =  document.getElementById('{snippetName}');
+                if (typeof(element) != 'undefined' && element != null)
+                {
+                    var aceValue = editor{snippetName}.getValue();
+                    document.getElementById("{snippetName}").innerHTML=aceValue;
+                }
+            }
+
+        </script>
+    <!--end ace_editor//-->
+<!--end snippet//-->

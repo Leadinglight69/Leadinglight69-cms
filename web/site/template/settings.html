@@ -1,0 +1,27 @@
+<!--start index//-->{content}
+    <!--start edit//-->
+        <form method="post" id="settingsForm" autocomplete="off" enctype="multipart/form-data" class="form">
+            {error}
+            <!--<div class="formField">
+                <label for="company">Firmenname:</label>
+                {company}
+            </div>-->
+            <div class="upload-field">
+                <label for="photo">Ihr Logo * :</label>
+                {photo}
+            </div>
+            <div class="button-area">
+                <input name="action" type="hidden" value="edit" />
+                <input name="id" type="hidden" value="{id}" />
+                <button type="submit" class="" title="Einloggen" id="settings-button" data-settingsurl="/{url}/dashboard">Speichern</button>
+            </div>
+        </form>
+    <!--end edit//-->
+    <!--start editThanx//-->
+        <h3 id="logo-upload-ready">Vorgang erfolgreich</h3>
+        <p class="txt-center">Danke, Ihre Daten wurden erfolgreich gespeichert.</p>
+    <!--end editThanx//-->
+    <!--start validationError//-->
+    <span class="errorInfo mBottom">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+    <!--end validationError//-->
+<!--end index//-->

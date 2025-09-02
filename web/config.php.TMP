@@ -1,0 +1,57 @@
+<?php
+/********************************************************************************
+@Software: Netpet MVC Framework 2.7 or higher
+
+Copyright (c) 2021 Wolfgang Mundigler (www.feeel.media)
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the “Software”), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to
+do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ ********************************************************************************/
+$this->gitMode = false; //Prevent Saving Data to Filesystem
+$this->cacheHtml = true; // Disable HTML Cache - true, false
+$this->developerModus = false; // Developer Modus - Reduce CSS and JS Lines.
+$this->errorLog = true; // Activate "Error Log" in media/log - true, false
+$this->pseudoMinJs = true; //Pseudo Min Javascript Mode for non physical min.js Files, just realtime rendering.
+$this->domain="https://www.domain.local"; // Domain
+$this->hostName="localhost"; // MySQL Host Name
+$this->user="root"; // MySQL User
+$this->password="root"; // MySQL Password
+$this->dbName="myDbName"; // MySQL Database Name
+$this->charSet="utf8"; // MySQL Database Charset utf8, latin1
+$this->defaultRootDir = "web"; // Netpet Root Directory
+$this->uploadLimitInKb = "100000"; // Max Upload
+$this->jpgQuality = "50"; // Pictures - JPG Quality 1-100
+$this->webpQuality = "75"; // Pictures - JPG Quality 1-100
+$this->jpgQualityHiRes = "30"; // Pictures - JPG Quality 1-100
+$this->webpQualityHiRes = "75"; // Pictures - JPG Quality 1-100
+$this->defaultLanguage = "de"; //  "Default Language"
+$this->salt="_hsdifhsidzr943zhtierhsfso89420r9jweampowekfojJHKJH#ajfdojfweijrwej!ijslrjfljfAAA"; //MySQL User Login salt for security
+$this->fail2ban = "20"; // Max Login Fails
+$this->fail2ban_time = "60"; // Wait after "Max Login fails" in Seconds (3600 = 1h)
+$this->globalFrontendUser = false; // Frontend Users can login on every other Project Website - true, false
+$this->sessionMinutes = "86400"; // Netpet Sessions - Active Duration (minutes)
+$this->session_secure = false; // if you only want to receive the cookie over HTTPS
+$this->session_httponly = false; // prevent JavaScript access to session cookie
+$this->session_samesite = 'lax';
+$this->webpMode = false;
+$this->email_fromname="Project Name";
+$this->email_host ="mail.domain.com";
+$this->email_sender="noreply@domain.com";
+$this->email_username="noreply@domain.com";
+$this->email_password="myPassword";
+$this->email_port="587";
+
+//$this->htaccessLogin=""; //"user:passwort" or empty

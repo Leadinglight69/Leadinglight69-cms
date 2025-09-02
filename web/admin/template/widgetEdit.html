@@ -1,0 +1,51 @@
+<!--start view//-->
+{content}
+<!--start edit//-->
+<h1 class="h1">@@Widget Einstellungen</h1>
+<form action="javascript:loadAjax('widget.php?id={id}','edit','#main','#templateForm')" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="templateForm" >
+    <div class="block">
+        <div class=" filterField">
+            <a href="javascript:loadAjax('widget.php','','#main')" class="button back">@@Zurück</a>
+        </div><div class=" filterField  {gitMode}">
+            <button type="submit" class="button save" >@@Speichern</button>
+        </div>
+    </div>
+    <div class="block">{error}</div>
+    <div class="formField" >
+        <label>@@Widget Name*:</label>
+        {name}
+    </div>
+    <div class="formField" >
+        <label>@@Shortcode für Webseite (a-z 0-9 - _ )*:</label>
+        {shortcode}
+    </div>
+    <div class="formField" >
+        <label>@@Dateiname für dieses Widget (.html)*:</label>
+        {file}
+    </div>
+    <div class="formField" >
+        <label>@@Sortieruung*:</label>
+        {sort}
+    </div>
+    {lang}
+    <input name="action" type="hidden" value="edit" />
+    <input name="id" type="hidden" value="{id}" />
+</form>
+<!--end edit//-->
+<!--start editThanx//-->
+<div class="info">
+    <h2>@@Widget wurde gespeichert</h2>
+    <p>@@Bitte warten sie eine Sekunde...</p>
+</div>
+<script>
+    ESPN_refresh=window.setTimeout(function(){loadAjax('widget.php','','#main')},250);
+    //window.location.href = '/web/admin/index.php';
+</script>
+<!--end editThanx//-->
+<!--start validationError//-->
+<span class="errorInfo">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+<!--end validationError//-->
+<!--start widget_template//--><!--start index//--><!--start widget//-->
+    <div>{shortcode} Widget Base</div>
+<!--end widget//--><!--end index//--><!--end widget_template//-->
+<!--end view//-->

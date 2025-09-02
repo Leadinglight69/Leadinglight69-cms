@@ -1,0 +1,48 @@
+<!--start view//-->
+    {content}
+    <!--start edit//-->
+                <h1 class="h1">@@Meta Einstellungen Kundenansicht</h1>
+                <form action="javascript:loadAjax('website.php?id={id}','customerEdit','#main','#websiteForm')" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="websiteForm" >
+                    <div class="block">
+                        <div class=" filterField">
+                            <a href="javascript:loadAjax('website.php','customerList','#main')" class="button back">@@Zurück</a>
+                        </div><div class=" filterField">
+                            <button type="submit" class="button save" >@@Speichern</button>
+                        </div>
+                    </div>
+                    <div class="block">{error}</div>
+                    <div class="formField" >
+                        <label>@@Titel der Webseite mit max. 60 Zeichen (SEO/OG-Tag) *:</label>
+                        {titel}
+                    </div>
+                    <div class="formField" >
+                        <label>@@Beschreibung der Webseite mit max. 165 Zeichen (SEO/OG-Tag) *:</label>
+                        {description}
+                    </div>
+                    <div class="formField" >
+                        <label>@@Keywords der Webseite (SEO/OG-Tag) *:</label>
+                        {keywords}
+                    </div>
+
+                    <div class="formField">
+                        <label>@@Bild zum Teilen für OG-Tag *: </label>
+                        {picture}
+                    </div>
+                    {lang}
+                    <input name="action" type="hidden" value="edit" />
+                    <input name="id" type="hidden" value="{id}" />
+                </form>
+    <!--end edit//-->
+    <!--start editThanx//-->
+        <div class="info">
+            <h2>@@Webseite wurde gespeichert</h2>
+            <p>@@Bitte warten sie eine Sekunde...</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('website.php','customerList','#main')},250);
+        </script>
+    <!--end editThanx//-->
+    <!--start validationError//-->
+        <span class="errorInfo">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+    <!--end validationError//-->
+<!--end view//-->

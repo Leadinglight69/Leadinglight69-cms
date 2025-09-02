@@ -1,0 +1,81 @@
+<!--start view//-->
+    {content}
+    <!--start edit//-->
+                <h1 class="h1">@@Meta Einstellungen</h1>
+                <form action="javascript:loadAjax('website.php?id={id}','edit','#main','#websiteForm')" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="websiteForm" >
+                    <div class="block">
+                        <div class=" filterField">
+                            <a href="javascript:loadAjax('website.php','list','#main')" class="button back">@@Zurück</a>
+                        </div><div class=" filterField">
+                            <button type="submit" class="button save" >@@Speichern</button>
+                        </div>
+                    </div>
+                    <div class="block">{error}</div>
+                    <div class="formField" >
+                        <label>@@Datei für diese Webseite (.html)*:</label>
+                        {file}
+                    </div>
+                    <div  class="formField">
+                        <label>@@URL dieser Webseite (ohne Domain, mit / *slash* beginnen):</label>
+                        {url}
+                    </div>
+                    <!--<div class="formField" >
+                        <label>@@Online verfügbar*:</label>
+                        {active}
+                    </div>-->
+                    <div class="formField" >
+                        <label>@@Http Response Code*:</label>
+                        {http_response_code}
+                    </div>
+                    <div class="formField" >
+                        <label>@@301 Weiterleitung:</label>
+                        {redirect}
+                    </div>
+                    <div class="formField" >
+                        <label>@@Vorlage *:</label>
+                        {template}
+                    </div>
+                    <div class="formField" >
+                        <label>@@Titel der Webseite mit max. 70 Zeichen (SEO/OG-Tag) *:</label>
+                        {titel}
+                    </div>
+                    <div class="formField" >
+                        <label>@@Beschreibung der Webseite mit max. 170 Zeichen (SEO/OG-Tag) *:</label>
+                        {description}
+                    </div>
+                    <div class="formField" >
+                        <label>@@Keywords der Webseite (SEO/OG-Tag) *:</label>
+                        {keywords}
+                    </div>
+
+                    <div class="formField">
+                        <label>@@Bild zum Teilen für OG-Tag *: </label>
+                        {picture}
+                    </div>
+                    <div class="formField">
+                        <label>@@CSS ID: </label>
+                        {cssid}
+                    </div>
+                    <div class="formField">
+                        <label>@@Cache: </label>
+                        {cache}
+                    </div>
+
+                    {lang}
+                    <input name="action" type="hidden" value="edit" />
+                    <input name="id" type="hidden" value="{id}" />
+                </form>
+    <!--end edit//-->
+    <!--start editThanx//-->
+        <div class="info">
+            <h2>@@Webseite wurde gespeichert</h2>
+            <p>@@Bitte warten sie eine Sekunde...</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('website.php','','#main')},250);
+        </script>
+    <!--end editThanx//-->
+    <!--start validationError//-->
+        <span class="errorInfo">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+    <!--end validationError//-->
+<!--end view//-->

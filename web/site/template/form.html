@@ -1,0 +1,73 @@
+<!--start index//-->{content}
+    <!--start edit//-->
+        <span class="anchor-point" id="form-top"></span>
+        <h2>Kontaktieren Sie uns ganz einfach online</h2>
+        <form method="post" id="contact-form" autocomplete="off" enctype="multipart/form-data">
+            {error}
+            <div>
+                <label class="w100 pBottom">
+                    {sendto}
+                </label><label class="w100 pBottom">
+                    {sex}
+                </label><label class="w50 pRight pBottom">
+                    {firstname}
+                </label><label class="w50 pLeft pBottom">
+                    {lastname}
+                </label><label  class="w100 pBottom">
+                    {company}
+                </label><label class="w25 pRight pBottom">
+                    {zip}
+                </label><label class="w75 pLeft pBottom">
+                    {city}
+                </label><label class="w100  pBottom">
+                    {country}
+                </label><label class="w50 pRight pBottom">
+                    {email}
+                </label><label class="w50 pLeft pBottom">
+                    {tel}
+                </label><label class="w100 pBottom">
+                    {message}
+                </label><label class="w100 pBottom">
+                {dsgvo} Ich bestätige, dass ich die <a href="/datenschutz" target="_blank">Datenschutzerklärung</a> gelesen habe und bin damit einverstanden, dass meine Daten in dem beschriebenen Sinne verwendet werden. *
+                </label>
+            </div>
+            <div class="formField">
+                    <input name="action" type="hidden" value="edit" />
+                    <input name="id" type="hidden" value="{id}" />
+                    <button type="submit" title="Absenden" id="send-contact-form-button">Absenden</button>
+            </div>
+        </form>
+    <!--end edit//-->
+    <!--start editThanx//-->
+        <span class="anchor-point" id="form-top"></span>
+        <span class="successInfo">
+            <h2>Nachricht gesendet</h2>
+            <p>Wir danken sehr herzlich für Ihre Nachricht. Sie erhalten in wenigen Minuten eine Bestätigung an Ihre E-Mail Adresse.</p>
+            <button title="Zurück zum Formular" id="back-to-form">Zurück zum Formular</button>
+        </span>
+    <!--end editThanx//-->
+    <!--start spam//-->
+        <span class="anchor-point" id="form-top"></span>
+        <span class="spamInfo">
+            <h2>Spam Verdacht</h2>
+            <p>
+                Der Vorgang wurde blockiert, da sie zu viele Nachrichten, in kurzer Zeit versendet haben.<br/>
+                Probieren Sie es in einer Stunde wieder.
+            </p>
+            <button title="Zurück zum Formular" id="back-to-form">Zurück zum Formular</button>
+        </span>
+    <!--end spam//-->
+    <!--start noip//-->
+        <span class="anchor-point" id="form-top"></span>
+        <span class="spamInfo">
+            <h2>Bot Verdacht</h2>
+            <p>
+                Der Vorgang wurde abgebrochen da Ihre IP Adresse unbekannt ist.
+            </p>
+            <button  title="Zurück zum Formular" id="back-to-form">Zurück zum Formular</button>
+        </span>
+    <!--end noip//-->
+    <!--start validationError//-->
+        <span class="errorInfo mBottom">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+    <!--end validationError//-->
+<!--end index//-->

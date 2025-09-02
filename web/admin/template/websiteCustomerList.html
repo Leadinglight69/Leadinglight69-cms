@@ -1,0 +1,81 @@
+<!--start view//-->
+    {content}
+    <!--start outerList//-->
+            <div class="fullWidth">
+                <h1 class="h1">@@Webseiten SEO</h1>
+                {search}
+            </div>
+            <div class="block">{slider}</div>
+            <table>
+                <tbody>
+                    <tr>
+                        <th><a href="javascript:loadAjax('{sortLink1}','customerList','#main')"  class="{active1} sort">@@Url</a></th>
+                        <th style="width:80px" >Bild</th>
+                        <th style="width:5%">@@Bearbeiten</th>
+                    </tr>
+                    {tr}
+                </tbody>
+            </table>
+            <div class="block">
+                {slider}
+            </div>
+    <!--end outerList//-->
+    <!--start innerList//-->
+        <tr>
+            <td>
+                <a href="{domain}{td2}" target="_blank" title="@@Webseite öffnen">
+                    {domain}{td2}<br/>
+                    <h2>{titel}</h2>
+                </a>
+                <p>
+                    {description}
+                </p>
+            </td>
+            <td><img src="{picture}[80]"></td>
+            <td>
+                <a href="javascript:loadAjax('website.php?id={id}','customerEdit','#main')" class="editRow" title="Meta Einstellungen bearbeiten">@@Meta</a>
+            </td>
+        </tr>
+    <!--end innerList//-->
+    <!--start sliderButton//-->
+        <a href="javascript:loadAjax('{link}','customerList','#main')" class="slider">{number}</a>
+    <!--end sliderButton//-->
+    <!--start sliderButtonActive//-->
+        <a href="javascript:loadAjax('{link}','customerList','#main')"  class="slider sliderActive">{number}</a>
+    <!--end sliderButtonActive//-->
+    <!--start sliderBack//-->
+        <a href="javascript:loadAjax('{first}','customerList','#main')" class="slider">&lt;&lt;</a>
+        <a href="javascript:loadAjax('{link}','customerList','#main')" class="slider">&lt;</a>
+    <!--end sliderBack//-->
+    <!--start sliderNext//-->
+        <a href="javascript:loadAjax('{link}','customerList','#main')" class="slider">&gt;</a>
+        <a href="javascript:loadAjax('{last}','customerList','#main')" class="slider">&gt;&gt;</a>
+    <!--end sliderNext//-->
+    <!--start searchForm//-->
+        <div class="fullWidth">
+            <form action="javascript:loadAjax('{formLink}','customerList','#main','#searchForm')" method="post" id="searchForm">
+                <div class="filterField">
+                    <label>@@Suche:</label>
+                    {value}
+                </div><div class=" filterField">
+                    <label>@@Zeilen:</label>
+                    {rows}
+                </div><div class=" filterField">
+                    <button type="submit" class="button search">@@Suchen</button>
+                </div>
+                <div class="filterField">
+                    <a href="javascript:loadAjax('{formLink}?reset=1','customerList','#main','#searchForm')" class="filter" title="@@Filter löschen">@@Filter löschen</a>
+                </div>
+            </form>
+        </div>
+    <!--end searchForm//-->
+    <!--start deleted//-->
+        <div class="info">
+                <h2>{counted}</h2>
+                <p>@@Bitte warten sie eine Sekunde...</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('website.php','customerList','#main')},250);
+        </script>
+    <!--end deleted//-->
+<!--end view//-->

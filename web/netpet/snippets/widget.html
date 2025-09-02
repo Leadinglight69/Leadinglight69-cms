@@ -1,0 +1,53 @@
+<!--start snippet//-->
+    <!--start responsivePicture//-->
+    <a href="{100_default}" class="glightbox" title="{alt}" data-type="image">
+        <picture>
+            <source media="(min-width: 769px)" srcset="{100.webp} 1x, {200.webp} 2x">
+            <source media="(min-width: 769px)" srcset="{100} 1x, {200} 2x">
+            <source media="(max-width: 768px)" srcset="{768px.webp} 1x">
+            <source media="(max-width: 768px)" srcset="{768px} 1x">
+            <img src="{100_default}" alt="{alt}" width="{width}" height="{height}" loading="lazy" >
+        </picture>
+    </a>
+    <!--end responsivePicture//-->
+    <!--start wysiwyg//-->
+    <div class="wysiwyg" ><textarea name="{name}" id="{name}"  rows="{rows}"   >{value}</textarea></div>
+    <script type="text/javascript">
+        ClassicEditor.create( document.querySelector( '#{name}' ), {
+            toolbar: {
+                items: [
+                    'heading', '|','bold', 'italic','bulletedList', 'numberedList','|',
+                    'undo', 'redo','|',
+                    'blockQuote', 'insertTable', 'mediaEmbed','link','|',
+                    'selectAll'
+                ],
+                shouldNotGroupWhenFull: true
+            },
+            language: 'de',
+            list: {
+                properties: {
+                    styles: true,
+                    startIndex: true,
+                    reversed: true
+                }
+            },
+            heading: {
+                options: [
+                    { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
+                    { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
+                    { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' }
+                ]
+            }
+        } )
+            .then( editor => {
+                window.editor = editor;
+            } )
+            .catch( err => {
+                console.error( err.stack );
+            } );
+    </script>
+    <!--end wysiwyg//-->
+    <!--start textarea//-->
+        <textarea name="{name}" rows="{rows}"  id="{elementId}" {props} >{value}</textarea>
+    <!--end textarea//-->
+<!--end snippet//-->

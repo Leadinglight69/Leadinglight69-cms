@@ -1,0 +1,205 @@
+<!--start view//--><!doctype html>
+<html lang="de">
+	<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="ROBOTS" content="NOINDEX, NOFOLLOW" />
+        <meta name="author" content="JoJo">
+		<title>Purrfect-Web-Admin</title>
+
+        <!-- Deactivate Cache -->
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+        <meta http-equiv="Pragma" content="no-cache" />
+        <meta http-equiv="Expires" content="-1" />
+
+        <!-- Fav Icon -->
+        <link rel="icon" href="favicon.png" type="image/x-icon">
+ 		<link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+
+        <!-- CSS -->
+        <link rel="stylesheet" media="screen" href="template/css/style.css?v={cssCacheFix}" type="text/css"/>
+
+        <!-- Javascript -->
+        <script type="text/javascript" src="template/js/jquery-3.6.0.min.js"></script>
+
+        <!-- ACE Editor -->
+        <script src="template/js/src-noconflict/ace.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/theme-tomorrow_night_eighties.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/mode-html.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/mode-javascript.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/mode-css.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/mode-php.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/ext-language_tools.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/worker-html.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/worker-css.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/worker-javascript.js" type="text/javascript" charset="utf-8"></script>
+        <script src="template/js/src-noconflict/worker-php.js" type="text/javascript" charset="utf-8"></script>
+
+        <link rel="stylesheet" href="template/css/ace.css">
+        <link rel="stylesheet" href="template/css/theme/tomorrow_night_eighties.css">
+
+	</head>
+	<body>{content}
+        <!-- CK EDITOR -->
+        <script type="text/javascript" src="template/js/ckeditor.js"></script>
+        <script type="text/javascript" src="template/js/de.js"></script>
+
+        <!-- Javascript -->
+        <script type="text/javascript" src="template/js/web.js?v={jsCacheFix}"></script>
+    <!--start page//-->
+        <script>
+            var main='website.php';
+            var ajaxJob='';
+            $(document).ready(function() {
+                if($('#main').length) loadAjax(main, ajaxJob,'#main');
+            });
+        </script>
+        <main id="wrapper" data-gitmode="{gitModeStatus}">
+            <div class="grid-container">
+                <div class="item1">
+                    <header>
+                        <img src="template/img/purrfectWebLogo.jpg" width="50" height="50" id="logo" class="flexItem1" />
+                        <div class="flexItem2">
+                            <a class="home" href="/" target="_blank">Webseite öffnen</a>
+                            <a class="delete" href="javascript:flushCache();">Cache leeren</a>
+                            <span id="top">
+                                <div class="content"></div>
+                            </span>
+                        </div>
+                        <div class="flexItem3">
+                            {logout}
+                        </div>
+                    </header>
+                </div>
+                <div class="item2 menu">
+                    <section id="language" class="smallBox">
+                        <div class="content"></div>
+                        <div class="preloader preloaderSmall"><span></span></div>
+                    </section>
+                    <nav>
+                        <a href="javascript:loadAjax('website.php','','#main');" onclick="eraseSidebar()" class="button next">Webseiten</a>
+                        <a href="javascript:loadAjax('template.php','','#main');" onclick="eraseSidebar()" class="button next">Vorlagen</a>
+                        <a href="javascript:loadAjax('widget.php','','#main');" onclick="eraseSidebar()" class="button next">Widget Maker</a>
+                        {widgetMenu}
+                        <!--<a href="#">Übersetzungen</a>-->
+                        <a href="javascript:loadAjax('user.php','','#main');" onclick="eraseSidebar()" class="button next">Benutzer</a>
+                    </nav>
+                    <div class="smallBox">Git: {gitModeNotice}</div>
+                </div>
+                <div class="item3 itemSpan">
+                    <section id="main" class="box">
+                        <div class="content"></div>
+                        <div class="preloader"><span></span></div>
+                    </section>
+                </div>
+                <div class="item4">
+                    <section id="sidebar" class="box">
+                        <div class="content"></div>
+                        <div class="preloader" style="display: none"><span></span></div>
+                    </section>
+                </div>
+                <div class="item5"><span>Purrfect Web V1.1 Copyright 2023 by Purrfect Web</span></div>
+            </div>
+        </main>
+    <!--end page//-->
+    <!--start pageCustomer//-->
+    <script>
+        var main='website.php';
+        var ajaxJob='customerList';
+        $(document).ready(function() {
+            if($('#main').length) loadAjax(main, ajaxJob,'#main');
+        });
+    </script>
+    <main id="wrapper">
+        <div class="grid-container">
+            <div class="item1">
+                <header>
+                    <img src="template/img/purrfectWebLogo.png" width="50" height="50" id="logo" class="flexItem1" />
+                    <div class="flexItem2">
+                        <a class="home" href="/" target="_blank">Webseite öffnen</a>
+                        <a class="delete" href="javascript:flushCache();">Cache leeren</a>
+                        <span id="top">
+                            <div class="content"></div>
+                        </span>
+                    </div>
+                    <div class="flexItem3">
+                        {logout}
+                    </div>
+                </header>
+            </div>
+            <div class="item2 menu">
+                <section id="language" class="smallBox">
+                    <div class="content"></div>
+                    <div class="preloader preloaderSmall"><span></span></div>
+                </section>
+                <nav>
+                    <a href="javascript:loadAjax('website.php','customerList','#main');" onclick="eraseSidebar()" class="button next">Webseiten SEO</a>
+                    {widgetMenu}
+                </nav>
+            </div>
+            <div class="item3 itemSpan">
+                <section id="main" class="box">
+                    <div class="content"></div>
+                    <div class="preloader"><span></span></div>
+                </section>
+            </div>
+            <div class="item4">
+                <section id="sidebar" class="box">
+                    <div class="content"></div>
+                    <div class="preloader" style="display: none"><span></span></div>
+                </section>
+            </div>
+            <div class="item5"><span>Purrfect Web V1.1 Copyright 2023 by Purrfect Web</span></div>
+        </div>
+    </main>
+    <!--end pageCustomer//-->
+    <!--start login//-->
+        <div id="loginBox" style="display: none">
+            <img src="template/img/purrfectWebLogo.jpg" width="500" height="600" id="logo" /><br/><br/>
+            <h1>Purrfect Admin</h1>
+            <form action="index.php" method="post" class="loginForm" name="login">
+                <div class="formField" >
+                    <label for="myuser{rightId}">Benutzer:</label>
+                    <input id="myuser{rightId}" name="myuser{rightId}" type="text" size="60" maxlength="250" value="{user}" />
+                </div>
+                <div class="formField" >
+                    <label for="mypassword{rightId}">Passwort:</label>
+                    <input id="mypassword{rightId}" name="mypassword{rightId}" type="password" size="60" maxlength="250"  />
+                </div>
+                <div class="formField">
+                    <input name="action" type="hidden" value="login" />
+                    <button type="submit" class="buttonLogin">Einloggen</button>
+                </div>
+            </form>
+        </div>
+        <script type="text/javascript">
+            function Check () {
+             document.login.user.focus();
+            }
+        </script>
+    <!--end login//-->
+    <!--start loginError//-->
+        <div id="loginBox" style="display: none">
+            <h2>Einloggen fehlgeschlagen</h2>
+            <p>
+                Bitten überprüfen Sie Benutzer und Passwort!<br /><br />
+                <a href="index.php" class="button">@@Erneut versuchen</a>
+            </p>
+        </div>
+    <!--end loginError//-->
+    <!--start logedIn//-->
+                                <form action="index.php" method="post" class="loginForm" name="login">
+                                    Du bist als {user} angemeldet&nbsp;&nbsp;<button type="submit" class="button logout">Abmelden</button>
+                                    <input name="logout" type="hidden" value="1" />
+                                </form>
+    <!--end logedIn//-->
+    <!--start logout//-->
+        Ausloggen
+    <!--end logout//-->
+    <!--start widgetMenuRow//-->
+        <a href="javascript:loadAjax('widgetContent.php?knot={knot}','','#main');" onclick="eraseSidebar()" class="button next">{name}</a>
+    <!--end widgetMenuRow//-->
+
+	</body>
+</html>
+<!--end view//-->

@@ -1,0 +1,160 @@
+/****** Accordein ******/
+.accordeon{
+	background-color: var(--highlightBackground);
+	margin-bottom: 40px;
+	padding: 20px 0 25px 0;
+	position: relative;
+}
+.accordeon .btn{
+	background-color: var(--mainBackground);
+	padding: 30px 20px 30px 75px;
+	background-position: left 20px center;
+	background-size: 52px;
+	background-repeat: no-repeat;
+	border-radius: 7px;
+	position: relative;
+	margin-top: -7px;
+	-webkit-box-shadow: 0 0 9px 0 rgba(0,0,0,0.10);
+	-moz-box-shadow: 0 0 9px 0 rgba(0,0,0,0.10);
+	box-shadow: 0 0 9px 0 rgba(0,0,0,0.10);
+	cursor: pointer;
+}
+.accordeon .btn-hl-only{
+	padding: 30px 20px 30px 20px;
+}
+.accordeon div.btn:after{
+	content: '';
+	display: block;
+	position: absolute;
+	bottom: -40px;
+	left: 20px;
+	width: 0;
+	height: 0;
+	border-top: 20px solid var(--mainBackground); /* skyblue */
+	border-right: 20px solid transparent; /* limegreen;  */
+	border-bottom: 20px solid transparent; /* orange; */
+	border-left: 20px solid transparent;
+	transition: all .3s ease;
+	opacity: 1;
+}
+.accordeon div.btn.arrow-up:after{
+	bottom: -20px;
+	opacity: 0;
+}
+.accordeon .icon-bedarfsanalyse{
+	background-image: url("/web/site/img/bedarfsanalyse.svg");
+}
+.accordeon h2{
+	text-align: center;
+	margin-bottom: 30px;
+}
+.accordeon .btn h3{
+	font-size: 22px;
+	margin: 0 ;
+	line-height: 100%;
+	color: var(--specialColor);
+}
+.accordeon .btn h3 span{
+	font-weight: 400;
+}
+.accordeon .btn p{
+	margin: 0;
+	display: none;
+}
+.accordeon .inner{
+	margin: 20px;
+}
+.accordeon .inner > article{
+	background-color: var(--specialColor);
+	color:var(--mainBackground);
+	margin:-7px 0 0 0;
+	transition: all .4s ease-in-out ;
+	overflow: hidden;
+	line-height: 160%;
+	box-sizing: border-box;
+}
+.accordeon .inner > article p{
+	padding: 40px 20px 40px 20px;
+	display: block;
+}
+.accordeon .inner > article.acc-up{
+	max-height: 0;
+	margin:-7px 0 24px 0;
+}
+.accordeon .btn img{
+	display: none;
+	position: absolute;
+	top:calc(50% - 15px);
+	right:65px;
+	transform: rotate(90deg);
+	transition: all .3s ease;
+}
+.accordeon div.btn.arrow-up img{
+	transform: rotate(0deg);
+}
+@media screen and (min-width: 1024px) {
+	.accordeon{
+		margin-bottom: 90px;
+		padding: 50px 0 70px 0;
+	}
+	.accordeon-top-margin{
+		margin-top: 215px;
+	}
+	.accordeon .inner{
+		margin: 50px 50px 20px 50px;
+	}
+	.accordeon .inner > article p{
+		padding: 50px 75px 75px 75px;
+	}
+	.accordeon div.btn:after{
+		left: 75px;
+	}
+	.accordeon .btn{
+		padding: 40px 40px 40px 120px;
+		background-position: left 40px center;
+		background-size: 62px;
+	}
+	.accordeon .btn h3{
+		font-size: 30px;
+		margin: 0 0 13px 0;
+	}
+	.accordeon  .btn-hl-only h3{
+		padding: 15px 0 15px 0;
+	}
+	.accordeon .btn-hl-only h3{
+		font-size: 30px;
+		margin: 0 !important;
+	}
+
+	.accordeon .btn p{
+		display: block;
+	}
+	.accordeon .btn img{
+		display: block;
+	}
+	/*.accordeon .inner > article{
+        max-height: 1100px;
+    }*/
+}
+@media screen and (min-width: 1280px) {
+	.accordeon .btn h3{
+		font-size: 32px;
+		margin: 0 0 18px 0;
+	}
+	.accordeon .btn-hl-only h3{
+		margin: 0 !important;
+	}
+
+	.accordeon .inner{
+		margin: 50px 120px 20px 120px;
+	}
+}
+@media screen and (min-width: 1920px) {
+	.accordeon{
+		margin-bottom: 140px;
+		padding: 80px 0 120px 0;
+	}
+	.accordeon .inner{
+		margin-top: 80px;
+	}
+}

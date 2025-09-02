@@ -1,0 +1,83 @@
+<!--start index//-->{content}
+<!--start login//-->
+        <a class="login" id="login-button" class="openUserInfoBox" title="Login" data-freshlogout="{freshLogout}" data-baseurl="{user-url}" data-buttonstatus="logedout" >Login</a>
+        <div class="user-infos" id="user-info"  >
+            <div class="infoBox">
+                <a class="xButton"  id="xButton">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24.751" height="25.407" viewBox="0 0 24.751 25.407">
+                        <g id="_" data-name="+" transform="translate(12.83 -9.415) rotate(47)">
+                            <g id="Union_1" data-name="Union 1" transform="translate(-0.093 -0.093)">
+                                <rect id="Rectangle_2" data-name="Rectangle 2" width="3.026" height="31.021" transform="translate(14.446)" fill="#fff"/>
+                                <rect id="Rectangle_3" data-name="Rectangle 3" width="3.026" height="31.918" transform="translate(31.918 13.997) rotate(90)" fill="#fff"/>
+                            </g>
+                        </g>
+                    </svg>
+                </a>
+                <p class="msg">Bitte geben Sie Ihre Benutzer&shy;daten ein.</p>
+                <form  method="post" name="loginForm" id="loginForm" autocomplete="off">
+
+                    <div class="formField">
+                        <label for="emailLogin{rightId}">Benutzer</label>
+                        <input id="emailLogin{rightId}" name="emailLogin{rightId}" type="text" maxlength="250" value="{user}" autocomplete="off" />
+                    </div>
+                    <div class="formField">
+                        <label for="mypassword{rightId}">Passwort</label>
+                        <input id="mypassword{rightId}" class="space" name="passwordLogin{rightId}" type="password" maxlength="250" autocomplete="off"  />
+                    </div>
+                    <div class="formField">
+                        <input name="action" type="hidden" value="login" />
+                        <button type="submit"  id="loginSubmit" title="Einloggen">Einloggen</button>
+                    </div>
+                    <a href="/kontakt?f=1" title="Neu registrieren" class="bottom-link">Neu Registrieren</a>
+                    <a title="Passwort vergessen" class="bottom-link" id="password-forgotten-button">Passwort vergessen</a>
+                </form>
+            </div>
+        </div>
+    <!--end login//-->
+    <!--start loginError//-->
+        <a class="login " title="Login" id="login-button">Login</a>
+        <div class="user-infos" id="user-info" >
+            <div class="infoBox" id="loginError">
+                <a class="xButton"  id="xButton">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24.751" height="25.407" viewBox="0 0 24.751 25.407">
+                        <g id="_" data-name="+" transform="translate(12.83 -9.415) rotate(47)">
+                            <g id="Union_1" data-name="Union 1" transform="translate(-0.093 -0.093)">
+                                <rect id="Rectangle_2" data-name="Rectangle 2" width="3.026" height="31.021" transform="translate(14.446)" fill="#fff"/>
+                                <rect id="Rectangle_3" data-name="Rectangle 3" width="3.026" height="31.918" transform="translate(31.918 13.997) rotate(90)" fill="#fff"/>
+                            </g>
+                        </g>
+                    </svg>
+                </a>
+                <h2>Login fehlgeschlagen!</h2>
+                <p class="msg">
+                    Bitte überprüfen Sie Benutzer und Passwort!
+                </p>
+                <a class="standard-button" id="reopenLogin">Erneut versuchen</a>
+            </div>
+        </div>
+    <!--end loginError//-->
+    <!--start logedIn//-->
+        <a type="submit" class="login user-info-button" id="logout-button" data-freshlogin="{freshLogin}" data-usrurl="{user-url}" data-buttonstatus="logedin" data-haslogo="{haslogo}"><span class="mobileOnly">Mein Account</span>&nbsp;</a>
+        <div class="user-infos" id="user-info">
+            <div class="infoBox">
+                <a class="xButton" id="xButton">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24.751" height="25.407" viewBox="0 0 24.751 25.407">
+                        <g id="_" data-name="+" transform="translate(12.83 -9.415) rotate(47)">
+                            <g id="Union_1" data-name="Union 1" transform="translate(-0.093 -0.093)">
+                                <rect id="Rectangle_2" data-name="Rectangle 2" width="3.026" height="31.021" transform="translate(14.446)" fill="#fff"/>
+                                <rect id="Rectangle_3" data-name="Rectangle 3" width="3.026" height="31.918" transform="translate(31.918 13.997) rotate(90)" fill="#fff"/>
+                            </g>
+                        </g>
+                    </svg>
+                </a>
+                <p class="msg">Sie sind als "{user}" angemeldet.</p>
+                <a href="{user-url}/dashboard" class="standard-link standard-link" title="Meine Werkbank">Meine Werkbank</a>
+                <a href="{user-url}/einstellungen" class="standard-link standard-link" title="Meine Werkbank">Einstellungen</a>
+                <form  method="post" name="loginForm" id="loginForm" autocomplete="off">
+                    <button type="submit" title="Abmelden" class="standard-button" id="loginSubmit">Abmelden</button>
+                    <input name="logout" type="hidden" value="1" />
+                </form>
+            </div>
+        </div>
+    <!--end logedIn//-->
+<!--end index//-->

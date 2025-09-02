@@ -1,0 +1,39 @@
+<!--start view//-->
+    {content}
+    <!--start form//-->
+        <h1 class="h1">CSS Liste für {website}</h1>
+        <form action="javascript:loadAjax('css_list.php?pid={pid}','css_list','#sidebar','#cssForm',true)" method="post" class="editForm" name="cssList" enctype="multipart/form-data" id="cssForm" >
+            <div class="block">
+                <div class=" filterField">
+                    <button type="submit" class="button save" >@@Speichern</button>
+                </div>
+            </div>
+            <table>
+                <tbody>
+                <tr>
+                    <th>@@Datei</th>
+                    <th style="width:5%"><a href="javascript:selectCheck('cssList','cssRow[]')" class="checkAll">@@Aktiv</a></th>
+                </tr>
+                {rows}
+                </tbody>
+            </table>
+            <input name="action" type="hidden" value="saveCssList" />
+            <!--<input name="rows" type="hidden" value="{rows_num}" />-->
+        </form>
+    <!--end form//-->
+    <!--start editThanx//-->
+        <div class="info">
+            <h2>@@Einstellungen wurden gespeichert</h2>
+            <p>@@Bitte warten sie eine Sekunde......</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('css_list.php','','#sidebar')},250);
+        </script>
+    <!--end editThanx//-->
+    <!--start innerList//-->
+    <tr>
+        <td><a href="javascript:loadAjax('css.php?file={css_file}','css','#sidebar');" class="filterLink">{css_file}</a></td>
+        <td><div style="position:relative;text-align: center"><input name="cssRow[]" type="checkbox" value="{css_file}" {checked} {disabled} class="deleteInput" title="Auswählen" /><label class="" title="Auswählen"></label></div></td>
+    </tr>
+    <!--end innerList//-->
+<!--end view//-->

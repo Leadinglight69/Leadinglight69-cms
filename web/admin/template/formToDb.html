@@ -1,0 +1,386 @@
+<!--start view//--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"   style="width: 100%;height: 100%;">
+	<head> 
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />  
+    </head>
+	<body> 
+    
+         <div class="cmsRight cmsFormBox" >                  
+                {content}             
+         </div> 
+          <!--start mailform//-->            
+                	<form action="cms/content.php?senform=true" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="mySendForm{num}" >
+                      	<div class="cmsFormBoxOuter">
+                        	{error}
+                            {rows} 
+                            <div class="label3 fullWidth" style=" margin-top:10px"> 
+                            	<label  >@@Your sender code*: </label>                      
+                                <div class="standardField"> 
+                                  {humanCheckMessage}  <img src="../media/tmp/{humanCheckImg}" />
+                                  </div>                          
+                           </div>
+                           <div class="label3 fullWidth"> 
+                                <label  >@@Type in the displayed sender code*: </label>
+                                 <div class="standardField"><input name="humanCheck" type="text" maxlength="250" value="{HumanCheckValue}" class=" myInputWide {errorHumanCheck} " id="" /></div>                               
+                           </div>                                 				
+                           <div class="label3 fullWidth"> 
+                                <label for="image1"></label>
+                                <div class="fileUpload">
+                                    <input name="action" type="hidden" value="sendform" />
+                                     <input name="send" type="submit" value="@@Send" class="buttonSave" />
+                                 </div>                               
+                           </div>                 
+                        </div>
+                        </form>
+                         <script type="text/javascript">
+							//<![CDATA[
+							$('#mySendForm{num}').ajaxForm({
+								beforeSubmit: function(a,f,o) {
+									$('#preloader').show();
+								},
+								success: function(data) {
+									$('#cmsRight').html(data).show();
+									$('#preloader').hide();
+								}
+							});
+							//]]>						
+						</script> 
+         <!--end mailform//-->	
+         <!--start row//-->           
+             <div class="label3 fullWidth"> 
+                <label  >{fieldname}: </label>
+                 <div class="standardField">{inputfield}</div>                               
+            </div>
+         <!--end row//-->
+         <!--start mailformThanx//-->
+        <div class="contentProperties" >
+                            <div class="cmsFormBoxOuter"><div class="cmsFormBoxInner">
+                                    <h2>@@Your data has been successfully saved.</h2><br /><br />
+                            
+                            </div></div>  
+                        </div>
+        
+            <script>
+              ESPN_refresh=window.setTimeout(function(){loadMyContent('cms/content.php')},500);
+            </script>   
+        <!--end mailformThanx//-->
+
+         <!--start headline//-->           
+             <h1>{headline}</h1>  
+         <!--end headline//-->	  
+         <!--start show//-->
+             {headline}           
+             {content}
+         <!--end show//-->	
+         <!--start editList//-->  
+          <div class="content">
+            <div class="templateBox">      
+                <h2>@@Insert/Edit Form Template</h2>
+                <form action="cms/content.php?job=editTemplate" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="templateForm" >
+                    <div class="standardMargin"  style=" padding-top:5px; padding-bottom:10px">
+                        <div class=" label2">
+                            <a href="javascript:loadMyContent('cms/content.php')"  value="" class="buttonCancle" >@@Cancle</a> 
+                            <input name="send" type="submit" value="@@Save" class="buttonSave" />
+                        </div>
+                    </div> 
+                    <div class="cmsFormBoxOuter">
+                        {error}
+                        
+                        
+                        <div class="label3 fullWidth"> 
+                            <label for="headline">@@Headline (required): </label> 
+                            {headline}
+                        </div>    
+                        <div class="label3 fullWidth"> 
+                            <label for="headline">@@Save to DB Table (required): </label> 
+                            {table}
+                        </div>
+                        <div class="label3 fullWidth"> 
+                            <label for="headline">@@Table Vars Set (required): </label> 
+                            {vars_set}
+                        </div>
+                        <div class="label" >                               
+                           <input name="action" type="hidden" value="edit" />
+                            <input name="id" type="hidden" value="{id}" />
+                            <input name="galleryId" type="hidden" value="{id}" />
+                        </div>                            
+                    </div>
+                    </form>
+           		 </div>
+            </div>
+        <!--end editList//-->		
+        <!--start box//-->        
+           
+                	{edit}
+                    {list}
+            	    {io} 
+        <!--end box//-->
+         <!--start edit//-->        
+            <div class="content">
+            <div class="templateBox">
+                <h2>@@Insert/Edit Form Row</h2>
+                	<form action="cms/content.php?job=editTemplate&templateJob=edit" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="templateForm" >
+                      <div class="standardMargin"  style=" padding-top:5px; padding-bottom:10px">
+                            <div class=" label2">
+                                <a href="javascript:loadMyContent('cms/content.php?job=editTemplate&templateJob=&galleryId={gallery_id}')"  value="" class="buttonCancle" >@@Cancle</a> 
+                                <input name="send" type="submit" value="@@Save" class="buttonSave" />
+                            </div>
+                        </div> 
+                      	<div class="cmsFormBoxOuter">
+                        	{error}
+               				<div class="label3 fullWidth"> 
+                                <label for="image1">@@Position: </label>
+                            	 <div class="fileUpload">{position}</div>                               
+                            </div>
+              				<div class="label3 fullWidth"> 
+                                <label for="image1">@@Input type: </label>
+                            	 <div class="fileUpload">{type}</div>                               
+                            </div>
+                            <div class="label3 fullWidth"> 
+                                <label for="image1">@@Speichern in User Feld: </label>
+                            	 <div class="fileUpload">{save_to}</div>                               
+                            </div>
+                            <div class="label3 fullWidth"> 
+                                <label for="image1">@@Required: </label>
+                            	 <div class="fileUpload">{required}</div>                               
+                            </div>
+                            <div class="label3 fullWidth"> 
+                                <label for="headline">@@Titel: </label> 
+                            	{headline}
+                            </div>
+                            <div class="label3 fullWidth "> 
+                           		<label for="text">@@Content (): <br /><span style=" font-weight:normal; color:#000; font-size:10px">@@content is comma separated</span><br /><span style=" font-weight:normal; color:#000; font-size:10px">@@id is &amp; separated</span></label>
+                            	<div class=" standardField" > {text}</div>
+                            </div>
+ 							
+                          
+                 <div class="label" >                               
+                               <input name="action" type="hidden" value="edit" />
+                                <input name="id" type="hidden" value="{id}" />
+                                 <input name="gallery_id" type="hidden" value="{gallery_id}" />
+                     
+                     {knot}
+                            </div>                            
+                        </div>
+                        </form>
+            	</div>
+             </div>       
+        <!--end edit//-->
+        <!--start editThanx//-->
+             <div class="content">
+                    <div class="templateBox">
+                        <h2>@@Info</h2>
+                        <div class="contentProperties" >
+                            <div class="cmsFormBoxOuter"><div class="cmsFormBoxInner">
+                                    <h2>@@Your data has been successfully saved.</h2>
+                            
+                            </div></div>  
+                        </div>
+                    </div>
+                </div>
+            <script>
+              ESPN_refresh=window.setTimeout(function(){loadMyContent('cms/content.php?job=editTemplate&templateJob=&galleryId={gallery_id}')},500);
+            </script>   
+        <!--end editThanx//-->
+        <!--start validationError//-->
+            <div class="galery_validationError" >@@Please fill in the required fields!</div>                 
+        <!--end validationError//-->
+        <!--start outerList//-->   
+               	<div class="content"  style="  margin-top:10px">
+            		<div class="templateBox"  >   			
+                        <div class="standardMargin" >
+                         <h2>@@Edit Form</h2>
+                            <div class=" label2">
+                           		<a href="javascript:contentLoad('cms/content.php?job=editTemplate&templateJob=edit&galleryId={gallery_id}')" class="buttonEdit">@@Insert new Form Row</a>
+                                <a href="javascript:deleteRows()" class="buttonDelete">@@Delete selected rows</a>
+                            </div>
+                            <div class=" label2">
+                                <a href="javascript:checkAll()" class="redDel">@@Select all</a>
+                            </div>
+                            <div class=" label2">
+                                <a href="javascript:uncheckAll()" class="redDel">@@Unselect all</a>
+                            </div>
+                            <div class="fullWidth">{search}</div>
+                            <div class="fullWidth">{slider}</div>
+                        </div> 
+                        <form action="javascript:deleteImages('cms/content.php?job=editTemplate&templateJob=deleteTemplate&galleryId={gallery_id}')" method="post" class="editForm standardList" name="delImages" id="deleteImages">
+                            <table width="100%" border="0" cellspacing="1" style="  margin-top:10px">
+                                <tr>
+                                    <td style="font-weight:bold" width="20%">@@Titel</td>  
+                                    <td style="font-weight:bold" width="20%">@@Type</td> 
+                                    <td style="font-weight:bold" width="20%"><a href="javascript:contentLoad('{sortLink2}')" class="{active2}" >@@Position</a></td>                                                           
+                                    <td style="font-weight:bold" width="20%">@@Delete</td>
+                                    <td style="font-weight:bold" width="20%">@@Edit</td> 
+                                </tr>
+                                {tr}
+                            </table>
+                            <div class="standardMargin">
+                                <div class="fullWidth">{slider}</div>
+                            </div>                 
+                        </form>                     
+                	</div>    
+                </div>         
+                <SCRIPT language="JavaScript">
+				<!--
+				function deleteRows()
+				{
+				 var where_to= confirm("Do you really want to delete the selected data?");
+				 if (where_to== true)
+				 {
+				   document.forms["delImages"].submit();
+				 }
+				 else
+				 {
+				  
+				  }
+				}
+
+				function checkAll()
+				{
+					for (i = 0; i < document.forms['delImages'].elements['deleteRow[]'].length; i++){
+						document.forms['delImages'].elements['deleteRow[]'][i].checked = true;
+					}
+				}
+				
+				function uncheckAll()
+				{
+					for (i = 0; i < document.forms['delImages'].elements['deleteRow[]'].length; i++){
+						document.forms['delImages'].elements['deleteRow[]'][i].checked = false;
+					}
+				}
+				//-->
+				</SCRIPT>
+                <!--end outerList//-->
+                <!--start innerList//-->
+                    <tr>
+                        <td>{td1}</td>
+                        <td>{td3}</td>
+                    <td>{td2}</td>
+     					<td  class="red"><input  name="deleteRow[]" type="checkbox" value="{id}" style="float:left" /><div style=" padding-top:3px; float:left">@@Delete</div></td>
+                        <td><a href="javascript:contentLoad('cms/content.php?job=editTemplate&templateJob=edit&galleryId={gallery_id}&galleryImageId={id}')" class="green" >@@Edit</a></td> 
+                    </tr>
+                <!--end innerList//-->
+                <!--start sliderButton//-->
+						<a href="javascript:contentLoad('{link}')" class="sliderButton"  style=" margin-top:10px;">{number}</a>
+                <!--end sliderButton//-->
+                <!--start sliderButtonActive//-->
+						<a href="javascript:contentLoad('{link}')"  class="sliderButtonActive" style=" margin-top:10px;">{number}</a>
+                <!--end sliderButtonActive//-->
+                <!--start sliderBack//-->
+                 
+						<a href="javascript:contentLoad('{first}')" class="sliderBack" style=" margin-top:10px;">&lt;&lt;</a>
+               			<a href="javascript:contentLoad('{link}')" class="sliderBack" style=" margin-top:10px;">&lt;</a>
+                <!--end sliderBack//-->
+                <!--start sliderNext//-->
+						<a href="javascript:contentLoad('{link}')" class="sliderNext" style=" margin-top:10px;">&gt;</a>
+                   		<a href="javascript:contentLoad('{last}')" class="sliderNext" style=" margin-top:10px;">&gt;&gt;</a>
+                <!--end sliderNext//-->
+                <!--start searchForm//-->
+                   <div class="fullWidth">
+                            <form action="javascript:searchForm('{formLink}?job=editTemplate')" method="post" name="galerySearchForm" id="searchForm" >
+                            <!--<div class=" label2 ">
+                                <label>@@Search Page:</label>
+                                {value1}
+                            </div>//-->
+                                        
+                            <div class=" label2 ">
+                                <label>@@Rows:</label>
+                                {rows}
+                             </div>
+    
+                            <div class=" label2 ">
+                                <label>&nbsp;</label>
+                                <a href="javascript:searchForm('{formLink}?job=editTemplate')" class="iconSearch">@@Show...</a>
+                           
+                            </div>
+                            </form>
+                   </div>
+                <!--end searchForm//-->
+                <!--start deleteDatarow//--> 
+
+                <div class="content"  style="  margin-top:10px"> 
+                    <div class="templateBox">   			
+                            <h2>@@Delete</h2>                   
+                            <div class="contentProperties" >
+                                 <div class="cmsFormBoxOuter"><div class="cmsFormBoxInner">
+                                       <h2>{noIds} @@was deleted!</h2>                          
+                                </div></div>  
+                            </div>   
+                    </div>   
+                </div>       
+				<script>
+				  ESPN_refresh=window.setTimeout(function(){contentLoad('cms/content.php?job=editTemplate&templateJob=&galleryId={gallery_id}')},500);
+				</script>
+   				<!--end deleteDatarow//-->
+                
+                 <!--start io//-->   
+        <script type="text/javascript">
+            //<![CDATA[
+				function searchForm(link) {
+					$('#preloader').show();
+					var data = $("#searchForm").serialize();
+					$.ajax({
+						type: "POST",
+						url: link,
+						data: data,
+						cache: false,						
+						success : function(data){						
+							$('#cmsRight').html(data).show();
+							$('#preloader').hide();
+						},
+						error : function(XMLHttpRequest, textStatus, errorThrown) {
+							alert("Server connection failed. Please try again.");
+                            $('#preloader').hide();
+						}
+					});
+				}
+				
+				function deleteImages(link) {
+					$('#preloader').show();
+					var data = $("form#deleteImages").serialize();
+					$.ajax({
+						type: "POST",
+						url: link,
+						data: data,
+						cache: false,						
+						success : function(data){						
+							$('#cmsRight').html(data).show();
+							$('#preloader').hide();
+						},
+						error : function(XMLHttpRequest, textStatus, errorThrown) {
+							alert("Server connection failed. Please try again.");
+                            $('#preloader').hide();
+						}
+					});
+				}
+				function contentLoad(link){					
+					/*AJAX START*/
+					$('#preloader').show();
+						$.ajax({
+							type : 'POST',
+							url : link,
+							dataType : 'html',
+							cache: false,
+							data: {				
+								show: 'true'					
+							},
+							success : function(data){	
+								$('#cmsRight').html(data).show();
+								$('#preloader').hide();
+							},
+							error : function(XMLHttpRequest, textStatus, errorThrown) {
+								alert("Server connection failed. Please try again.");
+                                $('#preloader').hide();
+							}
+						});
+					/*END AJAX*/
+				}
+				
+
+            //]]>						
+        </script>     
+    <!--end io//-->	
+
+    </body>
+</html>
+<!--end view//-->

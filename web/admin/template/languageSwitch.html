@@ -1,0 +1,18 @@
+<!--start view//-->
+    {content}
+    <!--start languageSwitch//-->
+                <form action="javascript:loadAjax('language.php',ajaxJob,'#language','#languageForm')" method="post" class="langForm" name="language" enctype="multipart/form-data" id="languageForm" >
+                    <div class="formField langLeft" >
+                        <label>@@Sprache*:</label>
+                        {languageSwitch}
+                    </div>
+                    <input name="langAction" type="hidden" value="switch" />
+                    <button type="submit" class="button done langRight" ></button>
+                </form>
+    <!--end languageSwitch//-->
+    <!--start reload//-->
+                <script>
+                    reload();
+                </script>
+    <!--end reload//-->
+<!--end view//-->

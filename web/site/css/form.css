@@ -1,0 +1,166 @@
+/* Form */
+.form{
+	color: var(--mainColor);
+}
+.form h2{
+	text-align: center;
+}
+.form .dropdown{
+	margin: 0;
+	outline: 0;
+	box-sizing: border-box;
+	border-radius: 15px;
+	display: block;
+	background-color: var(--highlightBackground);
+	border: 4px solid #eaeaea;
+	outline: none;
+	padding: 12px;
+}
+.form label:first-of-type .dropdown{
+	width: 100%;
+}
+.form .input{
+	display: block;
+	width: 100%;
+	margin: 0;
+	outline: 0;
+	border-radius: 15px;
+	background-color: var(--highlightBackground);
+	border: 4px solid #eaeaea;
+	outline: none;
+	padding: 12px;
+	box-sizing: border-box;
+}
+.form .area{
+	display: block;
+	width: 100%;
+	height: 250px;
+	resize: none;
+	margin: 0;
+	outline: 0;
+	box-sizing: border-box;
+	border-radius: 15px;
+	background-color: var(--highlightBackground);
+	border: 4px solid #eaeaea;
+	padding: 12px;
+}
+.form .checkbox{
+	display: inline-block;
+	border: 4px solid #eaeaea;
+	border-radius: 10px;
+	color: var(--mainColor);
+	margin-bottom: -7px;
+}
+.form  a{
+	color: var(--mainColor);
+}
+.form .checkbox input{
+	margin:7px;
+	background-color: var(--highlightBackground);
+	padding:0;
+	transform: scale(1.4);
+	display: block;
+}
+.form button{
+	background-color: var(--specialColor);
+	color: var(--mainBackground);
+	display: inline-block;
+	padding: 11px 70px 11px 70px;
+	text-decoration: none;
+	border-radius: 20px;
+	border: 4px solid var(--specialColor);
+	line-height: 140%;
+	text-transform: uppercase;
+	font-weight: 700;
+	letter-spacing: 1px;
+	transition: all .3s ease;
+	cursor: pointer;
+}
+.form button:hover{
+	background-color: var(--mainBackground);
+	color: var(--specialColor);
+}
+.form .w25{
+	display: inline-block;
+	width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+}
+.form .w75{
+	display: inline-block;
+	width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+}
+.form .w50{
+	display: inline-block;
+	width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+}
+.form .w100{
+	display: inline-block;
+	width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+}
+.form .pRight{
+	padding-right: 0;
+}
+.form .pLeft{
+	padding-left: 0;
+}
+.form .pBottom{
+	padding-bottom: 20px;
+}
+.form .mBottom{
+	margin-bottom: 20px;
+}
+.form .errorRed{
+	border-color: #d08d37 !important;
+}
+.form .errorInfo{
+	color: var(--mainBackground) !important;
+	display: block;
+	border-radius: 15px;
+	background-color: #d08d37;
+	padding: 36px 16px 36px 16px;
+	text-align: center;
+}
+.form .successInfo, .form .spamInfo{
+	padding:50px 20px 50px 20px;
+	border-radius: 15px;
+	color:#fff;
+	display: block;
+	text-align: center;
+}
+.form .successInfo h2, .form .spamInfo h2{
+	margin:0 0 10px 0;
+	color:#fff;
+}
+.form .successInfo{
+	background-color: #419741;
+}
+.form .spamInfo{
+	background-color: #d08d37;
+}
+@media screen and (min-width: 1024px) {
+	.standard-page{
+		margin: 0 100px 50px 100px;
+	}
+	.form .w25{
+		width: 25%;
+	}
+	.form .w75{
+		width: 75%;
+	}
+	.form .w50{
+		width: 50%;
+	}
+	.form .pRight{
+		padding-right: 10px;
+	}
+	.form .pLeft{
+		padding-left: 10px;
+	}
+}

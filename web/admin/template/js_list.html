@@ -1,0 +1,40 @@
+<!--start view//-->
+    {content}
+    <!--start form//-->
+        <h1 class="h1">JS Liste für {website}</h1>
+        <form action="javascript:loadAjax('js_list.php?pid={pid}','js_list','#sidebar','#jsForm',true)" method="post" class="editForm" name="jsList" enctype="multipart/form-data" id="jsForm" >
+            <div class="block">
+                <div class=" filterField">
+                    <button type="submit" class="button save" >@@Speichern</button>
+                </div>
+            </div>
+            <table>
+                <tbody>
+                <tr>
+                    <th><a href="javascript:loadAjax('{sortLink1}','','#main')"  class="{active1} sort">@@Datei</a></th>
+                    <th style="width:5%"><a href="javascript:selectCheck('jsList','jsRow[]')" class="checkAll">@@Aktiv</a></th>
+                </tr>
+                {rows}
+                </tbody>
+            </table>
+            <input name="action" type="hidden" value="saveJsList" />
+            <!--<input name="rows" type="hidden" value="{rows_num}" />-->
+        </form>
+    <!--end form//-->
+    <!--start editThanx//-->
+        <div class="info">
+            <h2>@@Einstellungen wurden gespeichert</h2>
+            <p>@@Bitte warten sie eine Sekunde......</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('js_list.php','','#sidebar')},250);
+        </script>
+    <!--end editThanx//-->
+    <!--start innerList//-->
+    <tr>
+        <td><a href="javascript:loadAjax('js.php?file={js_file}','js','#sidebar');" class="filterLink">{js_file}</a></td>
+        <!--<td>{js_file}</td>-->
+        <td><div style="position:relative;text-align: center"><input name="jsRow[]" type="checkbox" value="{js_file}" {checked} class="deleteInput" title="Auswählen" {disabled} /><label class="" title="Auswählen"></label></div></td>
+    </tr>
+    <!--end innerList//-->
+<!--end view//-->

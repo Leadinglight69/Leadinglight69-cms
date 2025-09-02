@@ -1,0 +1,7 @@
+.htaccess
+.htpasswd
+.idea
+config.php
+sitemap.xml
+robots.txt
+!.gitignore

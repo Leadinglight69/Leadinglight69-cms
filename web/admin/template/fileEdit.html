@@ -1,0 +1,35 @@
+<!--start view//-->
+    {content}
+    <!--start edit//-->
+                <h1 class="h1">@@Datei hochladen</h1>
+                <form action="javascript:loadAjax('file.php?id={id}','edit','#sidebar','#fileForm')" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="fileForm" >
+                    <div class="block">
+                        <div class=" filterField">
+                            <a href="javascript:loadAjax('file.php','list','#sidebar')" class="button back">@@Zurück</a>
+                        </div><div class=" filterField">
+                            <button type="submit" class="button save" >@@Speichern</button>
+                        </div>
+                    </div>
+                    <div class="block">{error}</div>
+                    <div class="formField">
+                        <label>@@Datei*:</label>
+                        {file}
+                    </div>
+                    Mögliche Formate: csv, pdf, docx, rtf, txt, xml, doc, xlsx, xlt, xls, psd, eps, tiff, raw, zip, bmp, jpg, jpeg, png, gif, webp, svg
+                    <input name="action" type="hidden" value="edit" />
+                    <input name="id" type="hidden" value="{id}" />
+                </form>
+    <!--end edit//-->
+    <!--start editThanx//-->
+        <div class="info">
+            <h2>@@Datei wurde gespeichert</h2>
+            <p>@@Bitte warten sie eine Sekunde...</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('file.php','','#sidebar')},250);
+        </script>
+    <!--end editThanx//-->
+    <!--start validationError//-->
+        <span class="errorInfo">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+    <!--end validationError//-->
+<!--end view//-->

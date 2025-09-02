@@ -1,0 +1,82 @@
+<!--start view//-->
+    {content}
+    <!--start outerList//-->
+            <div class="fullWidth">
+                <h1 class="h1">@@Dateien</h1>
+                <div class="filterField">
+                    <a href="javascript:loadAjax('file.php','edit','#sidebar')" class="button new">@@Neue Datei hochladen</a>
+                </div><div class=" filterField">
+                    <a href="javascript:deleteRows('deleteForm')" class="button delete">@@Ausgewählte Dateien löschen</a>
+                </div>
+                {search}
+            </div>
+            <form action="javascript:loadAjax('file.php','delete','#sidebar','#deleteUser')" method="post" id="deleteUser" name="deleteForm">
+                <div class="block">{slider}</div>
+                <table>
+                    <tbody>
+                        <tr>
+                            <th><a href="javascript:loadAjax('{sortLink3}','','#sidebar')"  class="{active3} sort">@@Datei</a></th>
+                            <th style="width:1%"></th>
+                            <th style="width:5%"><a href="javascript:delCheck('deleteForm')" class="checkAll">@@Löschen</a></th>
+                        </tr>
+                        {tr}
+                    </tbody>
+                </table>
+                <div class="block">
+                    {slider}
+                </div>
+            </form>
+    <!--end outerList//-->
+    <!--start innerList//-->
+        <tr>
+            <td>
+                    ../media/document/{file}
+            </td>
+            <td>
+                <a href="javascript:loadAjax('file.php?id={id}','edit','#sidebar')" class="editRow" style="margin-left: 3px" title="Datei bearbeiten"></a>
+            </td>
+            <td><div style="position:relative;"><input name="deleteRow[]" type="checkbox" value="{id}" id="delete{id}" class="deleteInput" title="Auswählen" /><label class="deleteLabel" for="delete{id}" title="Auswählen"></label></div></td>
+        </tr>
+    <!--end innerList//-->
+    <!--start sliderButton//-->
+        <a href="javascript:loadAjax('{link}','','#sidebar')" class="slider">{number}</a>
+    <!--end sliderButton//-->
+    <!--start sliderButtonActive//-->
+        <a href="javascript:loadAjax('{link}','','#main')"  class="slider sliderActive">{number}</a>
+    <!--end sliderButtonActive//-->
+    <!--start sliderBack//-->
+        <a href="javascript:loadAjax('{first}','','#sidebar')" class="slider">&lt;&lt;</a>
+        <a href="javascript:loadAjax('{link}','','#sidebar')" class="slider">&lt;</a>
+    <!--end sliderBack//-->
+    <!--start sliderNext//-->
+        <a href="javascript:loadAjax('{link}','','#sidebar')" class="slider">&gt;</a>
+        <a href="javascript:loadAjax('{last}','','#sidebar')" class="slider">&gt;&gt;</a>
+    <!--end sliderNext//-->
+    <!--start searchForm//-->
+        <div class="fullWidth">
+            <form action="javascript:loadAjax('{formLink}','','#sidebar','#searchForm')" method="post" id="searchForm">
+                <div class="filterField">
+                    <label>@@Suche:</label>
+                    {value}
+                </div><div class=" filterField">
+                    <label>@@Zeilen:</label>
+                    {rows}
+                </div><div class=" filterField">
+                    <button type="submit" class="button search">@@Suchen</button>
+                </div>
+                <div class="filterField">
+                    <a href="javascript:loadAjax('{formLink}?reset=1','','#sidebar','#searchForm')" class="filter" title="@@Filter löschen">@@Filter löschen</a>
+                </div>
+            </form>
+        </div>
+    <!--end searchForm//-->
+    <!--start deleted//-->
+        <div class="info">
+                <h2>{counted}</h2>
+                <p>@@Bitte warten sie eine Sekunde...</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('file.php','','#sidebar')},250);
+        </script>
+    <!--end deleted//-->
+<!--end view//-->

@@ -1,0 +1,16 @@
+<!--start view//-->
+    {content}
+<!--start outer_sitemap//--><?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sites}
+</urlset><!--end outer_sitemap//-->
+<!--start inner_sitemap//-->
+<url>
+    <loc>{url}</loc>
+    <lastmod>{lastChange}</lastmod>
+</url><!--end inner_sitemap//-->
+<!--start robots//-->User-agent: *
+Disallow: /web/admin/
+Disallow: /web/netpet/
+Sitemap: {domain}/sitemap.xml<!--end robots//-->
+
+<!--end view//-->

@@ -1,0 +1,90 @@
+<!--start view//-->
+    {content}
+    <!--start outerList//-->
+            <div class="fullWidth">
+                <h1 class="h1">@@Benutzer</h1>
+                <div class=" filterField">
+                    <a href="javascript:loadAjax('user.php','edit','#main')" class="button new">@@Neuen Benutzer anlegen</a>
+                </div><div class=" filterField">
+                    <a href="javascript:deleteRows('deleteForm')" class="button delete">@@Ausgewählte Benutzer löschen</a>
+                </div>
+                {search}
+            </div>
+            <form action="javascript:loadAjax('user.php','delete','#main','#deleteUser')" method="post" id="deleteUser" name="deleteForm">
+                <div class="block">{slider}</div>
+                <table>
+                    <tbody>
+                        <tr>
+                            <th><a href="javascript:loadAjax('{sortLink1}','','#main')"  class="{active1} sort">@@Nickname</a></th>
+                            <th><a href="javascript:loadAjax('{sortLink2}','','#main')"  class="{active2} sort">@@E-Mail</a></th>
+                            <th style="width:5%" ><a href="javascript:loadAjax('{sortLink3}','','#main')"  class="{active3} sort">@@Recht</a></th>
+                            <th style="width:5%" ><a href="javascript:loadAjax('{sortLink4}','','#main')"  class="{active4} sort">@@Benutzergruppe</a></th>
+                            <th style="width:5%">@@Bearbeiten</th>
+                            <th style="width:5%"><a href="javascript:delCheck('deleteForm')" class="checkAll">@@Löschen</a></th>
+                        </tr>
+                        {tr}
+                    </tbody>
+                </table>
+                <div class="block">
+                    {slider}
+                </div>
+            </form>
+    <!--end outerList//-->
+    <!--start innerList//-->
+        <tr>
+            <td><a href="javascript:loadAjax('user.php?id={id}','edit','#main')" title="Bearbeiten">{td1}</a></td>
+            <td ><a href="mailto:{td2}" title="E-Mail an Benutzer senden">{td2}</a></td>
+            <td >{td3}</td>
+            <td >{td4}</td>
+            <td><a href="javascript:loadAjax('user.php?id={id}','edit','#main')" class="editRow" title="Bearbeiten">@@Öffnen</a></td>
+            <td><div style="position:relative;"><input name="deleteRow[]" type="checkbox" value="{id}" id="delete{id}" class="deleteInput" title="Auswählen" /><label class="deleteLabel" for="delete{id}" title="Auswählen"></label></div></td>
+        </tr>
+    <!--end innerList//-->
+    <!--start sliderButton//-->
+        <a href="javascript:loadAjax('{link}','','#main')" class="slider">{number}</a>
+    <!--end sliderButton//-->
+    <!--start sliderButtonActive//-->
+        <a href="javascript:loadAjax('{link}','','#main')"  class="slider sliderActive">{number}</a>
+    <!--end sliderButtonActive//-->
+    <!--start sliderBack//-->
+        <a href="javascript:loadAjax('{first}','','#main')" class="slider">&lt;&lt;</a>
+        <a href="javascript:loadAjax('{link}','','#main')" class="slider">&lt;</a>
+    <!--end sliderBack//-->
+    <!--start sliderNext//-->
+        <a href="javascript:loadAjax('{link}','','#main')" class="slider">&gt;</a>
+        <a href="javascript:loadAjax('{last}','','#main')" class="slider">&gt;&gt;</a>
+    <!--end sliderNext//-->
+    <!--start searchForm//-->
+        <div class="fullWidth">
+            <form action="javascript:loadAjax('{formLink}','','#main','#searchForm')" method="post" id="searchForm">
+                <div class="filterField">
+                    <label>@@Suche:</label>
+                    {value1}
+                </div><div class="filterField">
+                    <label>@@Recht:</label>
+                    {rights}
+                </div><div class="filterField">
+                    <label>@@Benutzergruppe:</label>
+                    {user_group}
+                </div><div class=" filterField">
+                    <label>@@Zeilen:</label>
+                    {rows}
+                </div><div class=" filterField">
+                    <button type="submit" class="button search">@@Suchen</button>
+                </div>
+                <div class="filterField">
+                    <a href="javascript:loadAjax('{formLink}?reset=1','','#main','#searchForm')" class="filter" title="@@Filter löschen">@@Filter löschen</a>
+                </div>
+            </form>
+        </div>
+    <!--end searchForm//-->
+    <!--start deleted//-->
+        <div class="info">
+                <h2>{counted}</h2>
+                <p>@@Bitte warten sie eine Sekunde...</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('user.php','','#main')},250);
+        </script>
+    <!--end deleted//-->
+<!--end view//-->

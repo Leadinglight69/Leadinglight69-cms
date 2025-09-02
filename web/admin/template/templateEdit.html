@@ -1,0 +1,69 @@
+<!--start view//-->
+    {content}
+    <!--start edit//-->
+                <h1 class="h1">@@Vorlagen Einstellungen</h1>
+                <form action="javascript:loadAjax('template.php?id={id}','edit','#main','#templateForm')" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="templateForm" >
+                    <div class="block">
+                        <div class=" filterField">
+                            <a href="javascript:loadAjax('template.php','','#main')" class="button back">@@Zurück</a>
+                        </div><div class=" filterField {gitMode}">
+                            <button type="submit" class="button save" >@@Speichern</button>
+                        </div>
+                    </div>
+                    <div class="block">{error}</div>
+                    <div class="formField" >
+                        <label>@@Datei für diese Vorlage (.html)*:</label>
+                        {file}
+                    </div>
+                    <div class="formField" >
+                        <label>@@Grid Template for Websites*:</label>
+                        {grid_template}
+                    {lang}
+                    <input name="action" type="hidden" value="edit" />
+                    <input name="id" type="hidden" value="{id}" />
+                </form>
+    <!--end edit//-->
+    <!--start editThanx//-->
+        <div class="info">
+            <h2>@@Vorlage wurde gespeichert</h2>
+            <p>@@Bitte warten sie eine Sekunde...</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('template.php','','#main')},250);
+        </script>
+    <!--end editThanx//-->
+    <!--start validationError//-->
+        <span class="errorInfo">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+    <!--end validationError//-->
+    <!--start template//--><!--start index//-->{content}<!--start base//--><!DOCTYPE html>
+<html lang="de-AT">
+    <head>
+        <title>{title}</title>
+        <base href="{base}/" />
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta http-equiv="Script-Execution-Time" content="{seconds} seconds" />
+        <meta http-equiv="Script-Memory" content="{mb} mb" />
+        <meta name="viewport" content="width=device-width, maximum-scale=5, initial-scale=1, user-scalable=1">
+        <meta name="KEYWORDS" content="{keywords}" />
+        <meta name="description" content="{description}" />
+        <meta name="coverage" content="worldwide" />
+        <meta name="revisit-after" content="2 days" />
+        <meta name="ROBOTS" content="{indexed}" />
+        <meta property="og:url"           content="{url}" />
+        <meta property="og:type"          content="website" />
+        <meta property="og:title"         content="{title}" />
+        <meta property="og:description"   content="{description}" />
+        <meta property="og:site_name"     content="{title}" />
+        <meta property="og:image"         content="{domain}{meta_image}[600]" />
+        <link href="{base}/favicon.png" type="image/ico" rel="icon">
+        <link rel="canonical" href="{domain}{url}" />
+        <link rel="image_src" href="{domain}{meta_image}[600]" type="text/css" media="all" />
+        <link rel="stylesheet" media="screen" href="site/css/global.css?v={cssVersion}">
+    </head>
+    <body>
+    {website}
+        <script src="site/js/global.js?v={jsVersion}"></script>
+    </body>
+</html><!--end base//--><!--end index//--><!--end template//-->
+<!--end view//-->

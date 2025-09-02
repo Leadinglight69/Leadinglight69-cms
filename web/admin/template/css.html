@@ -1,0 +1,26 @@
+<!--start view//-->
+    {content}
+    <!--start ace//-->
+        <h1 class="h1">CSS - {file}</h1>
+        <form action="javascript:loadAjax('css.php?file={file}','css','#sidebar','#cssForm',false)" method="post" class="editForm" name="IDE" enctype="multipart/form-data" id="cssForm" >
+            <div class="block" style="height: 51px">
+                <!--<div class=" filterField">
+                    <a href="javascript:loadAjax('css_list.php','css_list','#sidebar')" class="button back">@@Zurück</a>
+                </div>--><div class=" filterField {gitMode}">
+                    <button type="submit" class="button save" >@@Speichern</button>
+                </div>
+            </div>
+            {ace_snippet}
+            <input name="action" type="hidden" value="saveSource" />
+        </form>
+    <!--end ace//-->
+    <!--start editThanx//-->
+        <div class="info">
+            <h2>@@Quelldatei wurden gespeichert</h2>
+            <p>@@Bitte warten sie eine Sekunde......</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('css.php','','#sidebar')},250);
+        </script>
+    <!--end editThanx//-->
+<!--end view//-->

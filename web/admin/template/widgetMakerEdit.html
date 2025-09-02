@@ -1,0 +1,67 @@
+<!--start view//-->
+{content}
+<!--start edit//-->
+<h1 class="h1">@@Widget Variable bearbeiten</h1>
+<form action="javascript:loadAjax('widgetMaker.php?id={id}','edit','#sidebar','#widgetMakerForm')" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="widgetMakerForm" >
+    <div class="block">
+        <div class=" filterField">
+            <a href="javascript:loadAjax('widgetMaker.php?id={id}','','#sidebar','#widgetMakerForm')" class="button back" >@@Zurück</a>
+        </div>
+        <div class=" filterField">
+            <button type="submit" class="button save" >@@Speichern</button>
+        </div>
+    </div>
+    <div class="block">{error}</div>
+    <div class="formField" >
+        <label>@@Position*:</label>
+        {position}
+    </div>
+    <div class="formField" >
+        <label>@@Titel*:</label>
+        {title}
+    </div>
+    <div class="formField" >
+        <label>@@Shortcode (a-z 0-9 - _ )*:</label>
+        {shortcode}
+    </div>
+    <div class="formField" >
+        <label>@@Feldtyp Frontend*:</label>
+        {field_type_frontend}
+    </div>
+    <div class="formField" >
+        <label>@@Feldtyp Backend*:</label>
+        {field_type_backend}
+    </div>
+    <div class="formField" >
+        <label>@@Listen-Typ Backend:</label>
+        {list_type_backend}
+    </div>
+    <div class="formField" >
+        <label>@@Datenbank Feld*:</label>
+        {db_field}
+    </div>
+    <div class="formField" >
+        <label>@@Pflichtfeld*:</label>
+        {required}
+    </div>
+
+
+    {knot}
+    <input name="action" type="hidden" value="edit" />
+    <input name="id" type="hidden" value="{id}" />
+</form>
+<!--end edit//-->
+<!--start editThanx//-->
+<div class="info">
+    <h2>@@Widget Feld wurde gespeichert</h2>
+    <p>@@Bitte warten sie eine Sekunde...</p>
+</div>
+<script>
+    ESPN_refresh=window.setTimeout(function(){loadAjax('widgetMaker.php?knot={knot_redir}','','#sidebar')},250);
+</script>
+<!--end editThanx//-->
+<!--start validationError//-->
+<span class="errorInfo">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+<!--end validationError//-->
+
+<!--end view//-->

@@ -1,0 +1,34 @@
+<!--start view//-->
+    {content}
+    <!--start edit//-->
+                <h1 class="h1">@@Bild bearbeiten</h1>
+                <form action="javascript:loadAjax('img.php?id={id}','edit','#sidebar','#imgForm')" method="post" class="editForm" name="edit" enctype="multipart/form-data" id="imgForm" >
+                    <div class="block">
+                        <div class=" filterField">
+                            <a href="javascript:loadAjax('img.php','list','#sidebar')" class="button back">@@Zurück</a>
+                        </div><div class=" filterField">
+                            <button type="submit" class="button save" >@@Speichern</button>
+                        </div>
+                    </div>
+                    <div class="block">{error}</div>
+                    <div class="formField">
+                        <label>@@Bild ( jpg / jpeg / png / gif )*: </label>
+                        {picture}
+                    </div>
+                    <input name="action" type="hidden" value="edit" />
+                    <input name="id" type="hidden" value="{id}" />
+                </form>
+    <!--end edit//-->
+    <!--start editThanx//-->
+        <div class="info">
+            <h2>@@Bild wurde gespeichert</h2>
+            <p>@@Bitte warten sie eine Sekunde...</p>
+        </div>
+        <script>
+            ESPN_refresh=window.setTimeout(function(){loadAjax('img.php','','#sidebar')},250);
+        </script>
+    <!--end editThanx//-->
+    <!--start validationError//-->
+        <span class="errorInfo">@@Bitte füllen Sie alle mit * gekennzeichneten Pflichtfelder aus!</span>
+    <!--end validationError//-->
+<!--end view//-->

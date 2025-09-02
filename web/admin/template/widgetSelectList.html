@@ -1,0 +1,64 @@
+<!--start view//-->
+{content}
+<!--start outerList//-->
+<div class="fullWidth">
+    <h1 class="h1">@@Widgets</h1>
+    {search}
+</div>
+<form action="javascript:loadAjax('widget.php','delete','#main','#deleteUser')" method="post" id="deleteUser" name="deleteForm">
+    <div class="block">{slider}</div>
+    <table>
+        <tbody>
+        <tr>
+            <th><a href="javascript:loadAjax('{sortLink1}','','#main')"  class="{active1} sort">@@Datei</a></th>
+            <th><a href="javascript:loadAjax('{sortLink2}','','#main')"  class="{active2} sort">@@Name</a></th>
+            <th><a href="javascript:loadAjax('{sortLink3}','','#main')"  class="{active3} sort">@@Shortcode</a></th>
+        </tr>
+        {tr}
+        </tbody>
+    </table>
+    <div class="block">
+        {slider}
+    </div>
+</form>
+<!--end outerList//-->
+<!--start innerList//-->
+<tr>
+    <td>{td1}</td>
+    <td>{td2}</td>
+    <td>{widget-{td3}}</td>
+</tr>
+<!--end innerList//-->
+<!--start sliderButton//-->
+<a href="javascript:loadAjax('{link}','','#sidebar')" class="slider">{number}</a>
+<!--end sliderButton//-->
+<!--start sliderButtonActive//-->
+<a href="javascript:loadAjax('{link}','','#sidebar')"  class="slider sliderActive">{number}</a>
+<!--end sliderButtonActive//-->
+<!--start sliderBack//-->
+<a href="javascript:loadAjax('{first}','','#sidebar')" class="slider">&lt;&lt;</a>
+<a href="javascript:loadAjax('{link}','','#sidebar')" class="slider">&lt;</a>
+<!--end sliderBack//-->
+<!--start sliderNext//-->
+<a href="javascript:loadAjax('{link}','','#sidebar')" class="slider">&gt;</a>
+<a href="javascript:loadAjax('{last}','','#sidebar')" class="slider">&gt;&gt;</a>
+<!--end sliderNext//-->
+<!--start searchForm//-->
+<div class="fullWidth">
+    <form action="javascript:loadAjax('{formLink}','','#sidebar','#searchForm')" method="post" id="searchForm">
+        <div class="filterField">
+            <label>@@Suche:</label>
+            {value}
+        </div><div class=" filterField">
+        <label>@@Zeilen:</label>
+        {rows}
+    </div><div class=" filterField">
+        <button type="submit" class="button search">@@Suchen</button>
+    </div>
+        <div class="filterField">
+            <a href="javascript:loadAjax('{formLink}?reset=1','','#sidebar','#searchForm')" class="filter" title="@@Filter löschen">@@Filter löschen</a>
+        </div>
+    </form>
+</div>
+<!--end searchForm//-->
+<!--end view//-->
